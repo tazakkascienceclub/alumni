@@ -1,4 +1,4 @@
-/* Menu Testimoni: pengunjung mengirim testimoni teks; tampil setelah disetujui admin di Supabase
+/* Menu Testimoni: pengunjung mengirim testimoni teks; langsung tampil (status otomatis "disetujui" di Supabase)
    (tabel alumni_testimoni, lihat supabase/alumni.sql). Tidak ada contoh/dummy testimoni. */
 window.Testi=(function(){
  const MAX_TEXT=600, T='alumni_testimoni';
@@ -65,6 +65,7 @@ window.Testi=(function(){
    await Backend.insert(T,{nama,peran:peran||null,pesan,bahasa:window.__lang||'id'});
    $('#tform').reset();$('#tcount').textContent='0 / '+MAX_TEXT;
    $('#tstate').textContent=u.tThanks;
+   try{const rows=await Backend.list(T,'id,nama,peran,pesan,bahasa,created_at','created_at.desc',200)||[];items=rows.filter(r=>r&&r.nama);drawList();}catch(_){}
   }catch(x){err.textContent=/terlalu banyak/i.test(x&&x.message||'')?u.tErrQuota:u.tErrGeneric;}
   busy=false;btn.disabled=false;btn.textContent=old;
  }

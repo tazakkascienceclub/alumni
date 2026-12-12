@@ -62,7 +62,7 @@ const S = {
  dataTables:["Tabel data","Data tables","جداول البيانات"],
  nav_testi:["Testimoni","Testimonials","الآراء"],
  testiTitle:["Testimoni pengunjung","Visitor testimonials","آراء الزوّار"],
- testiSub:["Kesan dan pesan dari pengunjung. Tulis testimoni Anda; testimoni tampil setelah diperiksa tim kami.","Impressions and messages from visitors. Write your testimonial; it appears after our team reviews it.","انطباعات ورسائل من الزوّار. اكتب رأيك؛ يظهر بعد مراجعة فريقنا له."],
+ testiSub:["Kesan dan pesan dari pengunjung. Tulis testimoni Anda; testimoni langsung tampil setelah dikirim.","Impressions and messages from visitors. Write your testimonial; it appears right after you send it.","انطباعات ورسائل من الزوّار. اكتب رأيك؛ يظهر مباشرة بعد إرساله."],
  tfTitle:["Berikan testimoni Anda","Share your testimonial","شاركنا رأيك"],
  tfName:["Nama","Name","الاسم"], tfRole:["Anda sebagai (opsional)","You are a (optional)","صفتك (اختياري)"],
  r1:["Pengunjung","Visitor","زائر"], r2:["Santri","Santri","طالب (سانتري)"], r3:["Alumni","Alumni","خرّيج"], r4:["Guru / ustadz","Teacher / ustadz","معلم / أستاذ"], r5:["Orang tua / wali","Parent / guardian","ولي أمر"],
@@ -84,7 +84,7 @@ const S = {
  tErrBig:["Video terlalu besar (maksimal {mb} MB).","Video is too large (max {mb} MB).","الفيديو كبير جدًا (الحدّ الأقصى {mb} ميجابايت)."],
  tErrConsent:["Centang persetujuan tampil di website.","Please tick the consent box.","يرجى تحديد خانة الموافقة."],
  tErrGeneric:["Gagal mengirim. Coba lagi sebentar lagi.","Could not send. Please try again shortly.","تعذّر الإرسال. حاول مرة أخرى بعد قليل."], tErrQuota:["Terlalu banyak kiriman. Coba lagi beberapa menit lagi.","Too many submissions. Please try again in a few minutes.","إرسالات كثيرة جدًا. حاول بعد بضع دقائق."],
- tUploading:["Mengunggah video…","Uploading video…","جارٍ رفع الفيديو…"], tSending:["Mengirim…","Sending…","جارٍ الإرسال…"], tThanks:["Terima kasih! Testimoni Anda sudah diterima dan akan tampil setelah disetujui.","Thank you! Your testimonial was received and will appear once approved.","شكرًا لك! وصل رأيك وسيظهر بعد الموافقة عليه."],
+ tUploading:["Mengunggah video…","Uploading video…","جارٍ رفع الفيديو…"], tSending:["Mengirim…","Sending…","جارٍ الإرسال…"], tThanks:["Terima kasih! Testimoni Anda sudah terkirim dan langsung tampil.","Thank you! Your testimonial was sent and is shown right away.","شكرًا لك! وصل رأيك وهو يظهر الآن مباشرة."],
  footer:["Isi situs bersumber dari artikel penyusun (2026).","Site content comes from the authors’ article (2026).","محتوى الموقع مأخوذ من مقال المؤلفين (2026)."]
 };
 window.I18N={id:{},en:{},ar:{}};
