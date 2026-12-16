@@ -89,7 +89,7 @@ const S = {
  tmLabel:["Penyusun","Compiler","معدّ المقال"], tmRole:["Peran","Role","الدور"], tmRoleV:["Penyusun artikel","Compiler of the article","أحد معدّي المقال"], tmInst:["Institusi","Institution","المؤسسة"],
  tmBio:["Profil","Bio","نبذة"], tmBioV:["Profil singkat anggota ini akan ditambahkan.","A short profile of this member will be added.","ستُضاف نبذة قصيرة عن هذا العضو."], tmPh:["Teks pengganti","Placeholder text","نص بديل"],
  tmPrev:["Sebelumnya","Previous","السابق"], tmNext:["Berikutnya","Next","التالي"], tmPause:["Jeda","Pause","إيقاف مؤقت"], tmPlay:["Putar","Play","تشغيل"], tmPick:["Tampilkan anggota","Show member","عرض العضو"],
- tmHint:["Tombol panah berpindah anggota · tiap anggota tampil 6 detik","Arrow keys switch members · each member is shown for 6 seconds","مفاتيح الأسهم للتنقل بين الأعضاء · يظهر كل عضو 6 ثوانٍ"],
+ tmHint:["Tombol panah berpindah anggota · tiap anggota tampil sampai videonya selesai","Arrow keys switch members · each member is shown until their video ends","مفاتيح الأسهم للتنقل بين الأعضاء · يظهر كل عضو حتى ينتهي مقطعه"],
  footer:["Isi situs bersumber dari artikel penyusun (2026).","Site content comes from the authors’ article (2026).","محتوى الموقع مأخوذ من مقال المؤلفين (2026)."]
 };
 window.I18N={id:{},en:{},ar:{}};

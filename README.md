@@ -22,7 +22,7 @@ Supabase -> Table Editor -> `alumni_testimoni` -> ubah kolom `status` dari `menu
 
 ## Tim Peneliti
 
-Halaman Tim Peneliti (`team.js`) memakai tampilan *starting line-up* yang sama dengan aquaplant.scientaz.id. Selama video anggota belum ada, tiap anggota tampil sebagai siluet. Untuk memakai video, taruh `video/<key>.mp4` (warna di setengah atas, mask di setengah bawah), `video/<key>-poster.webp` dan `video/<key>-thumb.webp`, lalu isi `video: true` pada anggota itu di `MEMBERS`.
+Halaman Tim Peneliti (`team.js`) memakai tampilan *starting line-up* yang sama dengan aquaplant.scientaz.id. Liwaul, Naufal, Fadhil, dan Agung tampil dengan video pendek (latar dihapus, tampil sampai video selesai); Fikri dan Waif masih siluet (6 detik) sampai videonya ada. Untuk memakai video, taruh `video/<key>.mp4` (warna di setengah atas, mask di setengah bawah), `video/<key>-poster.webp` dan `video/<key>-thumb.webp`, lalu isi `video: true` pada anggota itu di `MEMBERS`.
 
 ## Mencoba di komputer
 

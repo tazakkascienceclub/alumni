@@ -4,14 +4,14 @@
    video/<key>-poster.webp dan video/<key>-thumb.webp; tanpa video, siluet digambar otomatis. */
 (function () {
   var MEMBERS = [
-    { key: 'fikri', first: 'Fikri Fatih', last: 'Firdaus', ac: '#4fc88a', anim: 'e-rise' },
-    { key: 'agung', first: 'Agung Putra', last: 'Edtri', ac: '#e8b73c', anim: 'e-flip' },
-    { key: 'waif', first: 'Waif Zuhair', last: 'Yadera', ac: '#38bdf8', anim: 'e-slide' },
-    { key: 'fadhil', first: 'Muhammad Fadhil', last: 'Widiansyah', ac: '#f0857a', anim: 'e-wipe' },
-    { key: 'liwaul', first: 'Muhammad Liwaul Karamah', last: 'Budiman', ac: '#a78bfa', anim: 'e-blink' },
-    { key: 'naufal', first: 'Naufal Afkar', last: 'Ramadhan', ac: '#2dd4bf', anim: 'e-drop' }
+    { key: 'liwaul', first: 'Muhammad Liwaul Karamah', last: 'Budiman', ac: '#a78bfa', anim: 'e-rise', video: true },
+    { key: 'naufal', first: 'Naufal Afkar', last: 'Ramadhan', ac: '#2dd4bf', anim: 'e-flip', video: true },
+    { key: 'fadhil', first: 'Muhammad Fadhil', last: 'Widiansyah', ac: '#f0857a', anim: 'e-slide', video: true },
+    { key: 'agung', first: 'Agung Putra', last: 'Edtri', ac: '#e8b73c', anim: 'e-wipe', video: true },
+    { key: 'fikri', first: 'Fikri Fatih', last: 'Firdaus', ac: '#4fc88a', anim: 'e-blink' },
+    { key: 'waif', first: 'Waif Zuhair', last: 'Yadera', ac: '#38bdf8', anim: 'e-drop' }
   ];
-  var DUR = 6000;
+  var DUR = 6000;                   // lama tampil siluet; anggota bervideo tampil sampai videonya selesai
   var STAGE_PHOTO = null;          // isi path foto panggung (mis. 'img/stage.jpg') bila ada
   var S = null;
 
@@ -158,14 +158,20 @@
       if (!m.video || !gl) { vids.push(null); return; }
       var v = document.createElement('video'); v.muted = true; v.defaultMuted = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.setAttribute('muted', '');
       v.preload = i === 0 ? 'auto' : 'metadata'; v.loop = false; v.src = 'video/' + m.key + '.mp4'; vwrap.appendChild(v); vids.push(v);
+      v.addEventListener('ended', function () { if (i === cur && !paused) go(cur + 1); });
     });
+    function dur() { var v = vids[cur], d = v && v.duration; return v && isFinite(d) && d > 0 ? d * 1000 : DUR; }
 
     function drawFrame() { var v = vids[cur]; if (!gl || !v) return; if (v.readyState >= 2 && gl.draw(v) && !firstDrawn) { firstDrawn = true; poster.style.opacity = 0; } }
     function loop(now) {
       raf = requestAnimationFrame(loop);
       if (!last) last = now; var dt = now - last; last = now; if (dt > 200) dt = 16;
-      if (!paused && !document.hidden) { elapsed += dt; if (elapsed >= DUR) { go(cur + 1); return; } }
-      var p = Math.min(1, elapsed / DUR);
+      var v = vids[cur], D = dur();
+      if (!paused && !document.hidden) {
+        elapsed = v && v.readyState >= 2 && !v.error ? v.currentTime * 1000 : elapsed + dt;
+        if (elapsed >= D + 400) { go(cur + 1); return; }   // cadangan bila event "ended" tidak muncul
+      }
+      var p = Math.min(1, elapsed / D);
       root.querySelectorAll('#tmBar i b').forEach(function (b, i) { b.style.transform = 'scaleX(' + (i < cur ? 1 : i === cur ? p : 0) + ')'; });
       root.querySelector('#tmBar').setAttribute('aria-valuenow', Math.round(p * 100));
       drawFrame(); if (!stage.reduce) stage.frame();
@@ -191,6 +197,7 @@
       if (v) {
         sil.hidden = true; poster.hidden = false; cv.hidden = false; poster.style.opacity = 1; poster.src = 'video/' + m.key + '-poster.webp'; gl.clear();
         try { v.currentTime = 0; } catch (e) {}
+        v.onerror = function () { sil.hidden = false; sil.innerHTML = silhouette(m, i); poster.hidden = true; cv.hidden = true; };
         if (!paused) { var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); }
         var nx = vids[(i + 1) % N]; if (nx && nx.preload !== 'auto') nx.preload = 'auto';
       } else {
