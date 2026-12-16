@@ -57,7 +57,7 @@ article(){const u=U(), secs=Article.render(lang);
  ${secs.map(s=>`<section id="${s.id}"><h2>${s.n?`<small>${u.chapter} ${s.n}</small>`:''}${s.t}</h2>${s.html}</section>`).join('')}</article></div>`;
 },
 team(){const u=U();
- return `<div class="wrap">${head(u.teamTitle,u.compiledBy+' · '+u.instName)}<div class="grid3">${NAMES.map((n,i)=>`<div class="card person reveal"><span class="avatar a${i}" aria-hidden="true">${n.split(' ').slice(0,2).map(w=>w[0]).join('')}</span><h3><bdi>${n}</bdi></h3><p>${u.member}</p></div>`).join('')}</div>
+ return `<div class="wrap">${head(u.teamTitle,u.tmSub)}${Team.html()}
  <div class="card info reveal"><h2>${u.info}</h2><dl><dt>${u.iTitle}</dt><dd>${T().title}</dd><dt>${u.iInst}</dt><dd>${u.instSub}, ${u.instName}</dd><dt>${u.iYear}</dt><dd>2026</dd><dt>${u.iLoc}</dt><dd>${u.locText}</dd><dt>${u.keywords}</dt><dd class="chips">${T().keywords.map(k=>`<span>${k}</span>`).join('')}</dd></dl></div></div>`;
 },
 inst(){const u=U(), f=(a,b)=>`<div class="card reveal"><h3>${a}</h3><p>${b}</p></div>`;
@@ -122,11 +122,12 @@ function chrome(){
  $('#lbclose').setAttribute('aria-label',u.close);$('#lbprev').setAttribute('aria-label',u.prev);$('#lbnext').setAttribute('aria-label',u.next);
 }
 function render(keep){
- Charts.hide(); Testi.stop(); closeLB(); chrome(); window.__lang=lang;
+ Charts.hide(); Testi.stop(); Team.stop(); closeLB(); chrome(); window.__lang=lang;
  const main=$('#main'); main.innerHTML=R[page]();
  main.classList.remove('enter'); void main.offsetWidth; main.classList.add('enter');
  if(page==='dash'){drawMatch();drawCharts();}
  if(page==='testi')Testi.init();
+ if(page==='team')Team.mount($('#main .tm'));
  if(!keep)scrollTo(0,0);
  effects(); progress();
 }

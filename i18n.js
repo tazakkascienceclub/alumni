@@ -85,6 +85,11 @@ const S = {
  tErrConsent:["Centang persetujuan tampil di website.","Please tick the consent box.","يرجى تحديد خانة الموافقة."],
  tErrGeneric:["Gagal mengirim. Coba lagi sebentar lagi.","Could not send. Please try again shortly.","تعذّر الإرسال. حاول مرة أخرى بعد قليل."], tErrQuota:["Terlalu banyak kiriman. Coba lagi beberapa menit lagi.","Too many submissions. Please try again in a few minutes.","إرسالات كثيرة جدًا. حاول بعد بضع دقائق."],
  tUploading:["Mengunggah video…","Uploading video…","جارٍ رفع الفيديو…"], tSending:["Mengirim…","Sending…","جارٍ الإرسال…"], tThanks:["Terima kasih! Testimoni Anda sudah terkirim dan langsung tampil.","Thank you! Your testimonial was sent and is shown right away.","شكرًا لك! وصل رأيك وهو يظهر الآن مباشرة."],
+ tmSub:["Para siswa di balik artikel ini, sesuai urutan starting line-up.","The students behind this article, in starting-line-up order.","الطلاب الذين يقفون خلف هذا المقال، بترتيب «التشكيلة الأساسية»."],
+ tmLabel:["Penyusun","Compiler","معدّ المقال"], tmRole:["Peran","Role","الدور"], tmRoleV:["Penyusun artikel","Compiler of the article","أحد معدّي المقال"], tmInst:["Institusi","Institution","المؤسسة"],
+ tmBio:["Profil","Bio","نبذة"], tmBioV:["Profil singkat anggota ini akan ditambahkan.","A short profile of this member will be added.","ستُضاف نبذة قصيرة عن هذا العضو."], tmPh:["Teks pengganti","Placeholder text","نص بديل"],
+ tmPrev:["Sebelumnya","Previous","السابق"], tmNext:["Berikutnya","Next","التالي"], tmPause:["Jeda","Pause","إيقاف مؤقت"], tmPlay:["Putar","Play","تشغيل"], tmPick:["Tampilkan anggota","Show member","عرض العضو"],
+ tmHint:["Tombol panah berpindah anggota · tiap anggota tampil 6 detik","Arrow keys switch members · each member is shown for 6 seconds","مفاتيح الأسهم للتنقل بين الأعضاء · يظهر كل عضو 6 ثوانٍ"],
  footer:["Isi situs bersumber dari artikel penyusun (2026).","Site content comes from the authors’ article (2026).","محتوى الموقع مأخوذ من مقال المؤلفين (2026)."]
 };
 window.I18N={id:{},en:{},ar:{}};
